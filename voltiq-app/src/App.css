@@ -1,0 +1,32 @@
+/* Global controls used by Voltiq (inline layout only on the component) */
+button {
+  cursor: pointer;
+  font: inherit;
+  padding: 0.65rem 1rem;
+  border-radius: var(--border-radius-md);
+  border: none;
+  background: #378add;
+  color: #fff;
+  font-weight: 500;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 2px solid #378add;
+  outline-offset: 2px;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}

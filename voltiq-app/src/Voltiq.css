@@ -1,0 +1,1151 @@
+/* Voltiq layout polish — responsive grids, motion, focus (pairs with Voltiq.jsx classNames) */
+
+.voltiq {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+}
+
+.voltiq-step-animate {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Raised “product card” — asymmetric radius + layered depth + editorial left rail (blue→amber) */
+.voltiq-shell {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-2xl) calc(var(--space-3xl) + var(--space-sm));
+  padding-left: calc(var(--space-2xl) + 18px);
+  border-radius: var(--border-radius-shell) calc(var(--border-radius-shell) + 6px) var(--border-radius-shell)
+    calc(var(--border-radius-shell) - 4px);
+  background: linear-gradient(
+    168deg,
+    color-mix(in oklch, var(--color-background-primary) 86%, var(--brand-blue) 14%) 0%,
+    var(--color-background-primary) 38%,
+    color-mix(in oklch, var(--color-background-primary) 90%, var(--brand-amber) 10%) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--color-accent) 42%, var(--color-border-secondary));
+  box-shadow:
+    0 1px 0 color-mix(in oklch, #fff 12%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--color-accent) 14%, transparent),
+    0 0 48px color-mix(in oklch, var(--brand-blue) 18%, transparent),
+    0 40px 72px color-mix(in oklch, #000 62%, transparent),
+    0 16px 44px color-mix(in oklch, var(--brand-blue) 28%, transparent);
+}
+
+.voltiq-shell::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 12%;
+  bottom: 12%;
+  width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--brand-blue) 0%, var(--brand-amber) 100%);
+  box-shadow:
+    0 0 18px color-mix(in oklch, var(--brand-blue) 45%, transparent),
+    0 0 12px color-mix(in oklch, var(--brand-amber) 25%, transparent);
+  opacity: 1;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .voltiq-shell::before {
+  opacity: 0.88;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .voltiq-shell {
+  box-shadow:
+    0 1px 0 color-mix(in oklch, #fff 95%, transparent),
+    0 0 36px color-mix(in oklch, var(--brand-blue) 12%, transparent),
+    0 28px 56px color-mix(in oklch, var(--brand-blue) 18%, transparent),
+    0 2px 0 color-mix(in oklch, var(--color-border-secondary) 70%, transparent);
+}
+
+@media (max-width: 560px) {
+  .voltiq-shell {
+    padding: var(--space-2xl) var(--space-lg) var(--space-3xl);
+    padding-left: calc(var(--space-lg) + 16px);
+    border-radius: calc(var(--border-radius-shell) - 4px);
+  }
+
+  .voltiq-shell::before {
+    left: 8px;
+    width: 5px;
+  }
+}
+
+.voltiq-results {
+  margin-top: var(--space-md);
+  padding: var(--space-2xl) var(--space-xl);
+  border-radius: calc(var(--border-radius-lg) + 2px);
+  background: linear-gradient(
+      165deg,
+      color-mix(in oklch, var(--color-surface-cool) 62%, var(--color-background-secondary)) 0%,
+      color-mix(in oklch, var(--color-background-secondary) 58%, var(--color-accent) 42%) 100%
+    );
+  border: 1px solid color-mix(in oklch, var(--color-accent) 36%, var(--color-border-tertiary));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, #fff 10%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--color-accent) 12%, transparent),
+    0 20px 48px color-mix(in oklch, #000 45%, transparent);
+  animation: voltiq-results-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-results {
+    animation: none;
+  }
+}
+
+@keyframes voltiq-results-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-theme="light"] .voltiq-results {
+  background: linear-gradient(
+    168deg,
+    color-mix(in oklch, var(--color-background-primary) 88%, var(--brand-blue) 12%) 0%,
+    color-mix(in oklch, var(--color-background-primary) 92%, var(--brand-amber) 8%) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, #fff 70%, transparent),
+    0 16px 40px color-mix(in oklch, var(--brand-blue) 14%, transparent);
+}
+
+.voltiq-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.voltiq-chart-fallback {
+  min-height: 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  animation: voltiq-chart-wait 1.7s ease-in-out infinite;
+}
+
+@keyframes voltiq-chart-wait {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-chart-fallback {
+    animation: none;
+  }
+}
+
+.voltiq-chart-total {
+  text-align: center;
+  margin-top: var(--space-xs);
+}
+
+.voltiq-chart-total__amount {
+  font-size: clamp(2rem, 4.5vw + 0.55rem, 2.85rem);
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: var(--leading-display);
+  color: color-mix(in oklch, var(--color-text-primary) 78%, var(--color-accent) 22%);
+  font-variant-numeric: tabular-nums;
+}
+
+.voltiq-chart-total__label {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-snug);
+  color: color-mix(in oklch, var(--color-text-secondary) 78%, var(--color-accent-secondary) 22%);
+  font-weight: 600;
+}
+
+.voltiq-breakdown-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) minmax(4.5rem, 1fr) minmax(3.25rem, max-content);
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-border-tertiary) 88%, var(--color-accent) 12%);
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklch, var(--color-background-primary) 94%, var(--color-accent) 6%);
+}
+
+.voltiq-breakdown-row__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.voltiq-breakdown-row__name {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-breakdown-row__kwh {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-breakdown-row__bar {
+  min-width: 0;
+}
+
+.voltiq-breakdown-row__pct {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+  line-height: var(--leading-snug);
+}
+
+.voltiq-breakdown-row__cost {
+  font-size: var(--text-body);
+  font-weight: 700;
+  text-align: right;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .voltiq-breakdown-row {
+    grid-template-columns: 10px 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .voltiq-breakdown-row__swatch {
+    grid-row: 1 / 3;
+    align-self: start;
+    margin-top: 0.2rem;
+  }
+
+  .voltiq-breakdown-row__main {
+    grid-column: 2;
+  }
+
+  .voltiq-breakdown-row__bar {
+    grid-column: 2;
+  }
+
+  .voltiq-breakdown-row__cost {
+    grid-column: 2;
+    text-align: left;
+    margin-top: var(--space-xs);
+  }
+}
+
+.voltiq-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.voltiq-header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.voltiq-header__titles {
+  min-width: 0;
+}
+
+.voltiq-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.8vw, 2.05rem);
+  font-weight: 800;
+  color: color-mix(in oklch, var(--color-text-primary) 32%, var(--brand-blue) 68%);
+  line-height: var(--leading-display);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.voltiq-tagline {
+  font-size: var(--text-secondary);
+  font-weight: 500;
+  color: color-mix(in oklch, var(--color-text-secondary) 88%, var(--color-text-info) 12%);
+  line-height: var(--leading-snug);
+  margin-top: var(--space-xs);
+  max-width: 42rem;
+}
+
+.voltiq-header__step {
+  font-size: var(--text-secondary);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-background-secondary) 78%, var(--color-accent) 22%);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 28%, var(--color-border-tertiary));
+  letter-spacing: 0.02em;
+}
+
+.voltiq-header__step-num {
+  color: var(--color-accent-secondary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.voltiq-progress {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.voltiq-progress__seg {
+  flex: 1;
+  height: var(--space-sm);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-border-tertiary) 78%, var(--brand-blue) 22%);
+  transition:
+    background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.voltiq-progress__seg--done {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-accent) 82%, #fff),
+    var(--color-accent)
+  );
+  box-shadow: 0 0 12px color-mix(in oklch, var(--color-accent) 35%, transparent);
+}
+
+.voltiq-progress__seg--current {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-accent-secondary) 88%, #fff),
+    var(--color-accent-secondary)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--color-accent-secondary) 55%, transparent),
+    0 0 14px color-mix(in oklch, var(--color-accent-secondary) 28%, transparent);
+}
+
+.voltiq-step__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.5vw + 0.65rem, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.08;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-sm);
+}
+
+.voltiq-step__lede {
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: color-mix(in oklch, var(--color-text-secondary) 92%, var(--color-text-primary) 8%);
+  line-height: var(--leading-body);
+  margin: 0 0 var(--space-xl);
+  max-width: 62ch;
+}
+
+.voltiq-section {
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-2xl) var(--space-xl);
+  border-radius: calc(var(--border-radius-lg) + 2px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-surface-warm) 48%, var(--color-background-primary)) 0%,
+    color-mix(in oklch, var(--color-background-primary) 82%, var(--color-accent) 18%) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--color-accent) 28%, var(--color-border-tertiary));
+  box-shadow:
+    0 1px 0 color-mix(in oklch, #fff 8%, transparent),
+    0 12px 32px color-mix(in oklch, #000 32%, transparent);
+}
+
+html[data-theme="light"] .voltiq-section {
+  box-shadow: 0 10px 28px color-mix(in oklch, var(--brand-blue) 8%, transparent);
+}
+
+.voltiq-section:last-of-type {
+  margin-bottom: var(--space-lg);
+}
+
+.voltiq-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-secondary);
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--color-text-info) 72%, var(--color-accent-secondary) 28%);
+  line-height: var(--leading-snug);
+  margin: 0 0 var(--space-md);
+}
+
+.voltiq-section__title::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--color-accent),
+    color-mix(in oklch, var(--color-accent-secondary) 75%, var(--color-accent) 25%)
+  );
+  flex-shrink: 0;
+}
+
+.voltiq-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md) var(--space-lg);
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .voltiq-field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-appliance-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.voltiq-appliance-groups > .voltiq-section {
+  margin-bottom: 0;
+}
+
+.voltiq-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.voltiq-appliance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 480px) {
+  .voltiq-appliance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.voltiq-generate-hint {
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: color-mix(in oklch, var(--color-text-secondary) 70%, var(--color-accent-secondary) 30%);
+  border-radius: var(--border-radius-md);
+  border: 1px dashed color-mix(in oklch, var(--color-accent) 35%, var(--color-border-tertiary));
+  background: color-mix(in oklch, var(--color-background-primary) 92%, var(--color-accent) 8%);
+  min-height: 3.25rem;
+}
+
+.voltiq-bar-track {
+  background: color-mix(in oklch, var(--color-border-tertiary) 82%, var(--color-accent) 18%);
+  border-radius: 2px;
+  height: 4px;
+  overflow: hidden;
+}
+
+.voltiq-bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-progress__seg,
+  .voltiq-chip,
+  .voltiq-appliance,
+  .voltiq-bar-fill,
+  .voltiq-metric-card {
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  .voltiq-results {
+    animation: none !important;
+  }
+
+  .voltiq-metric-card {
+    animation: none !important;
+  }
+
+  .voltiq-progress__seg--done,
+  .voltiq-progress__seg--current {
+    background: var(--color-accent);
+  }
+
+  .voltiq-progress__seg--current {
+    background: var(--color-accent-secondary);
+  }
+}
+
+.voltiq-metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.voltiq-metric-card {
+  border-radius: calc(var(--border-radius-lg) + 2px);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+  transition: border-color 0.18s ease-out, background 0.18s ease-out, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: voltiq-metric-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.voltiq-metric-card:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.voltiq-metric-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.voltiq-metric-card:nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+@keyframes voltiq-metric-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-metric-card {
+    animation: none;
+  }
+}
+
+.voltiq-metric-card--bill {
+  background: color-mix(in oklch, var(--color-background-primary) 72%, var(--color-accent) 28%);
+  border-color: color-mix(in oklch, var(--color-accent) 38%, var(--color-border-tertiary));
+}
+
+.voltiq-metric-card--usage {
+  background: color-mix(in oklch, var(--color-background-primary) 88%, var(--color-accent) 12%);
+  border-color: color-mix(in oklch, var(--color-accent) 18%, var(--color-border-tertiary));
+}
+
+.voltiq-metric-card--peak {
+  background: color-mix(in oklch, var(--color-background-primary) 82%, var(--brand-amber) 18%);
+  border-color: color-mix(in oklch, var(--brand-amber) 32%, var(--color-border-tertiary));
+}
+
+@media (max-width: 520px) {
+  .voltiq-metric-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-chart-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+  margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 560px) {
+  .voltiq-chart-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .voltiq-chart-row .voltiq-chart-list {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.voltiq-chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.voltiq-tips-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+@media (max-width: 640px) {
+  .voltiq-tips-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-chip:focus-visible,
+.voltiq-appliance:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.voltiq-appliance,
+.voltiq-chip {
+  min-height: 44px;
+  box-sizing: border-box;
+  line-height: var(--leading-snug);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease-out,
+    background 0.22s ease-out,
+    box-shadow 0.22s ease-out;
+}
+
+.voltiq-chip {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: var(--text-secondary);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-chip[aria-checked="true"],
+.voltiq-chip.voltiq-chip--selected {
+  font-weight: 700;
+  color: var(--color-text-info);
+  background: var(--color-background-info);
+  border: 2px solid var(--color-accent);
+}
+
+.voltiq-appliance {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-body);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  user-select: none;
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-appliance__check {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-secondary);
+  transition: background 0.2s ease-out, border-color 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.voltiq-appliance[aria-checked="true"] .voltiq-appliance__check {
+  background: var(--color-accent);
+  border-color: transparent;
+}
+
+.voltiq-appliance[aria-checked="true"] {
+  background: var(--color-background-info);
+  border: 2px solid var(--color-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--color-accent) 45%, transparent),
+    0 10px 28px color-mix(in oklch, var(--color-accent) 22%, transparent);
+}
+
+.voltiq-appliance-label {
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.voltiq-appliance[aria-checked="true"] .voltiq-appliance-label {
+  font-weight: 700;
+  color: var(--color-text-info);
+}
+
+.voltiq-chip[role="radio"]:not([aria-checked="true"]):hover,
+.voltiq-appliance:not([aria-checked="true"]):hover {
+  background: color-mix(in oklch, var(--color-background-primary) 88%, var(--color-accent) 12%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in oklch, #000 35%, transparent);
+}
+
+.voltiq-chip[aria-checked="true"] {
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--color-accent) 45%, transparent),
+    0 10px 28px color-mix(in oklch, var(--color-accent) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-chip,
+  .voltiq-appliance {
+    transition: none;
+  }
+
+  .voltiq-chip[role="radio"]:not([aria-checked="true"]):hover,
+  .voltiq-appliance:not([aria-checked="true"]):hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.voltiq-tip-card {
+  border: 1px solid var(--color-border-tertiary);
+  border-top: 2px solid var(--voltiq-tip-accent, var(--color-accent));
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklch, var(--color-background-primary) 88%, var(--voltiq-tip-accent, var(--color-accent)) 12%);
+  padding: var(--space-md) var(--space-lg);
+}
+
+/* Shared text roles (pair with Voltiq.jsx) */
+.voltiq-label {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: color-mix(in oklch, var(--color-text-secondary) 88%, var(--color-text-info) 12%);
+  margin-bottom: var(--space-xs);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-hint {
+  font-size: var(--text-body);
+  color: color-mix(in oklch, var(--color-text-secondary) 92%, var(--color-accent-secondary) 8%);
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-sm);
+}
+
+.voltiq-hint--success {
+  color: var(--color-text-success);
+  font-weight: 600;
+}
+
+.voltiq-hint--pending {
+  font-style: italic;
+  color: color-mix(in oklch, var(--color-text-secondary) 80%, var(--color-text-info) 20%);
+}
+
+.voltiq-results__intro {
+  min-width: 0;
+}
+
+.voltiq-results-celebrate {
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: color-mix(in oklch, var(--color-text-secondary) 72%, var(--color-accent-secondary) 28%);
+  line-height: var(--leading-snug);
+  max-width: 44ch;
+}
+
+.voltiq-card-label {
+  font-size: var(--text-secondary);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-card-value {
+  font-size: clamp(1.6rem, 3.8vw + 0.45rem, 2.35rem);
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.voltiq-card-sub {
+  font-size: var(--text-secondary);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+.voltiq-results-meta {
+  font-size: var(--text-secondary);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-snug);
+  margin-top: 2px;
+}
+
+.voltiq-results-kicker {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: color-mix(in oklch, var(--color-text-secondary) 75%, var(--brand-amber) 25%);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid color-mix(in oklch, var(--brand-amber) 55%, var(--color-border-tertiary));
+}
+
+.voltiq-tip-title {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-xs);
+}
+
+.voltiq-tip-body {
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-sm);
+}
+
+.voltiq-tip-save {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-text-warning);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-error {
+  color: var(--color-text-danger);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-lg);
+}
+
+.voltiq-callout {
+  background: color-mix(in oklch, var(--color-background-info) 82%, var(--color-accent) 18%);
+  color: var(--color-text-info);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-lg);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 32%, var(--color-border-tertiary));
+  border-left: 4px solid var(--color-accent);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, #fff 8%, transparent);
+}
+
+.voltiq-card-highlight {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+/* Bill photo OCR (step 1) */
+.voltiq-bill-ocr {
+  position: relative;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 18%, var(--color-border-tertiary));
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-background-primary) 88%, var(--color-accent) 12%) 0%,
+    color-mix(in oklch, var(--color-surface-warm, var(--color-background-primary)) 55%, var(--color-background-primary)) 100%
+  );
+}
+
+.voltiq-bill-ocr__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.voltiq-bill-ocr__btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  margin-top: var(--space-xs);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.voltiq-bill-ocr__btn:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-bill-ocr__btn {
+    transition: none;
+  }
+
+  .voltiq-bill-ocr__btn:active {
+    transform: none;
+  }
+}
+
+.voltiq-bill-ocr__ok {
+  margin: var(--space-md) 0 0;
+  font-size: var(--text-body);
+  color: var(--color-text-success);
+  line-height: var(--leading-body);
+}
+
+.voltiq-bill-ocr__err {
+  margin: var(--space-md) 0 0;
+  font-size: var(--text-body);
+  color: var(--color-text-danger);
+  line-height: var(--leading-body);
+}
+
+/* Cost tiers on breakdown rows (chart list) */
+.voltiq-breakdown-row.voltiq-cost-tier--low {
+  --voltiq-tier: oklch(0.58 0.11 155);
+  border-left: 3px solid var(--voltiq-tier);
+  background: color-mix(in oklch, var(--color-background-primary) 91%, var(--voltiq-tier) 9%);
+}
+
+.voltiq-breakdown-row.voltiq-cost-tier--medium {
+  --voltiq-tier: oklch(0.72 0.14 75);
+  border-left: 3px solid var(--voltiq-tier);
+  background: color-mix(in oklch, var(--color-background-primary) 91%, var(--voltiq-tier) 9%);
+}
+
+.voltiq-breakdown-row.voltiq-cost-tier--high {
+  --voltiq-tier: oklch(0.58 0.16 25);
+  border-left: 3px solid var(--voltiq-tier);
+  background: color-mix(in oklch, var(--color-background-primary) 91%, var(--voltiq-tier) 9%);
+}
+
+html[data-theme="light"] .voltiq-breakdown-row.voltiq-cost-tier--low {
+  --voltiq-tier: oklch(0.52 0.12 155);
+}
+
+html[data-theme="light"] .voltiq-breakdown-row.voltiq-cost-tier--medium {
+  --voltiq-tier: oklch(0.62 0.14 75);
+}
+
+html[data-theme="light"] .voltiq-breakdown-row.voltiq-cost-tier--high {
+  --voltiq-tier: oklch(0.52 0.14 25);
+}
+
+/* Interpreting results */
+.voltiq-interpret {
+  margin: var(--space-xl) 0 var(--space-2xl);
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-card);
+  border: 1px solid var(--color-border-tertiary);
+  background: color-mix(in oklch, var(--color-background-secondary) 88%, var(--color-accent) 12%);
+}
+
+.voltiq-interpret__title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+.voltiq-interpret__lede {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-interpret__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .voltiq-interpret__legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.voltiq-interpret__pill {
+  padding: var(--space-md);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+}
+
+.voltiq-interpret__pill--low {
+  border-top: 3px solid oklch(0.58 0.11 155);
+}
+
+.voltiq-interpret__pill--medium {
+  border-top: 3px solid oklch(0.72 0.14 75);
+}
+
+.voltiq-interpret__pill--high {
+  border-top: 3px solid oklch(0.58 0.16 25);
+}
+
+.voltiq-interpret__pill-label {
+  display: block;
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.voltiq-interpret__pill-desc {
+  font-size: var(--text-secondary);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-interpret__link {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-text-info);
+  text-decoration: none;
+}
+
+.voltiq-interpret__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Savings — prominent block */
+.voltiq-results-cta {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-email-signup {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-savings {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-savings__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: var(--leading-tight);
+  color: color-mix(in oklch, var(--color-text-primary) 35%, var(--brand-amber) 65%);
+  margin: 0 0 var(--space-sm);
+}
+
+.voltiq-savings__sub {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+}
+
+.voltiq-tips-row--large {
+  gap: var(--space-lg);
+}
+
+.voltiq-tip-card--large {
+  padding: var(--space-xl);
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.voltiq-tip-card--large .voltiq-tip-title {
+  font-size: var(--text-body-lg);
+}
+
+.voltiq-tip-card--large .voltiq-tip-body {
+  flex: 1;
+}
+
+.voltiq-tip-affiliate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-tip-affiliate__link {
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  color: var(--color-text-info);
+  text-decoration: none;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklch, var(--color-accent) 35%, var(--color-border-tertiary));
+  background: color-mix(in oklch, var(--color-background-primary) 94%, var(--color-accent) 6%);
+}
+
+.voltiq-tip-affiliate__link:hover {
+  border-color: color-mix(in oklch, var(--color-accent) 55%, var(--color-accent-secondary));
+  background: color-mix(in oklch, var(--color-background-primary) 85%, var(--color-accent) 15%);
+  color: var(--color-text-info);
+}
+
+.voltiq-tip-affiliate__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

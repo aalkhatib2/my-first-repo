@@ -1,0 +1,937 @@
+/* Landing — consumer fintech, Voltiq tokens (no purple-forward gradients) */
+
+.voltiq-landing {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-primary);
+}
+
+.voltiq-landing__main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--space-3xl);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* —— Interactive results preview (sample UI) —— */
+.voltiq-landing__preview-section {
+  margin-bottom: var(--space-3xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-landing__preview-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw + 0.5rem, 1.85rem);
+  font-weight: 800;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.voltiq-landing__preview-section-lede {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  max-width: 44rem;
+}
+
+.voltiq-landing__preview {
+  border-radius: calc(var(--border-radius-lg) + 4px);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 28%, var(--color-border-tertiary));
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklch, var(--color-surface-cool, var(--color-background-primary)) 45%, var(--color-background-primary)) 0%,
+    var(--color-background-primary) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, #fff 8%, transparent),
+    0 20px 50px color-mix(in oklch, #000 38%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--brand-blue) 12%, transparent);
+  overflow: hidden;
+}
+
+.voltiq-landing__preview-chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: color-mix(in oklch, var(--color-background-secondary) 88%, var(--color-accent) 12%);
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-landing__preview-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--color-border-secondary) 70%, var(--color-text-secondary) 30%);
+}
+
+.voltiq-landing__preview-dot:nth-child(1) {
+  background: color-mix(in oklch, #e57373 70%, var(--color-text-secondary) 30%);
+}
+
+.voltiq-landing__preview-dot:nth-child(2) {
+  background: color-mix(in oklch, #fff176 75%, var(--color-text-secondary) 25%);
+}
+
+.voltiq-landing__preview-dot:nth-child(3) {
+  background: color-mix(in oklch, #81c784 70%, var(--color-text-secondary) 30%);
+}
+
+.voltiq-landing__preview-chrome-title {
+  margin-left: auto;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.voltiq-landing__preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+@media (max-width: 520px) {
+  .voltiq-landing__preview-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-landing__preview-metric {
+  border-radius: var(--border-radius-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+}
+
+.voltiq-landing__preview-metric--bill {
+  background: color-mix(in oklch, var(--color-background-primary) 72%, var(--color-accent) 28%);
+  border-color: color-mix(in oklch, var(--color-accent) 32%, var(--color-border-tertiary));
+}
+
+.voltiq-landing__preview-metric--peak {
+  background: color-mix(in oklch, var(--color-background-primary) 82%, var(--brand-amber) 18%);
+  border-color: color-mix(in oklch, var(--brand-amber) 32%, var(--color-border-tertiary));
+}
+
+.voltiq-landing__preview-metric-label {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.voltiq-landing__preview-metric-value {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.voltiq-landing__preview-metric-sub {
+  display: block;
+  font-size: var(--text-secondary);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+}
+
+.voltiq-landing__preview-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  padding: 0 var(--space-md) var(--space-sm);
+}
+
+.voltiq-landing__preview-tab {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-secondary);
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 44px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-border-secondary);
+  background: color-mix(in oklch, var(--color-background-primary) 92%, var(--color-accent) 8%);
+  color: var(--color-text-secondary);
+  transition: background 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.voltiq-landing__preview-tab:hover {
+  border-color: color-mix(in oklch, var(--color-accent) 35%, var(--color-border-secondary));
+  color: var(--color-text-primary);
+}
+
+.voltiq-landing__preview-tab--active {
+  background: color-mix(in oklch, var(--color-accent) 22%, var(--color-background-primary));
+  border-color: color-mix(in oklch, var(--color-accent) 45%, var(--color-border-secondary));
+  color: var(--color-text-info);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-accent) 25%, transparent);
+}
+
+.voltiq-landing__preview-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.voltiq-landing__preview-panel {
+  padding: 0 var(--space-md) var(--space-lg);
+}
+
+.voltiq-landing__preview-hint {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-secondary);
+  color: color-mix(in oklch, var(--color-text-secondary) 85%, var(--brand-amber) 15%);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-landing__preview-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.voltiq-landing__preview-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1.1fr) minmax(0, 2fr) 2.5rem minmax(4rem, max-content);
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklch, var(--color-background-primary) 94%, var(--color-accent) 6%);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease-out;
+}
+
+@media (max-width: 560px) {
+  .voltiq-landing__preview-row {
+    grid-template-columns: 12px 1fr auto auto;
+    grid-template-rows: auto auto;
+  }
+
+  .voltiq-landing__preview-name {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .voltiq-landing__preview-pct {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .voltiq-landing__preview-amount {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .voltiq-landing__preview-bar-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.voltiq-landing__preview-row:hover {
+  border-color: color-mix(in oklch, var(--color-accent) 30%, var(--color-border-tertiary));
+}
+
+.voltiq-landing__preview-row--active {
+  border-color: color-mix(in oklch, var(--color-accent) 50%, var(--color-border-tertiary));
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-accent) 35%, transparent);
+  background: color-mix(in oklch, var(--color-background-info) 55%, var(--color-background-primary));
+}
+
+.voltiq-landing__preview-row:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.voltiq-landing__preview-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.voltiq-landing__preview-name {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.voltiq-landing__preview-bar-wrap {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--color-border-tertiary) 88%, var(--color-accent) 12%);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.voltiq-landing__preview-bar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  transition: opacity 0.2s ease-out, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.voltiq-landing__preview-bar--active {
+  transform: scaleY(1.15);
+}
+
+.voltiq-landing__preview-pct {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.voltiq-landing__preview-amount {
+  font-size: var(--text-secondary);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.voltiq-landing__preview-detail {
+  margin: var(--space-lg) 0 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  padding: var(--space-md);
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklch, var(--color-background-secondary) 90%, var(--brand-blue) 10%);
+  border: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-landing__preview-detail-label {
+  font-weight: 700;
+  color: var(--color-text-info);
+}
+
+.voltiq-landing__savings {
+  margin-bottom: var(--space-3xl);
+  padding: var(--space-2xl);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid color-mix(in oklch, var(--brand-amber) 35%, var(--color-border-tertiary));
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-background-primary) 78%, var(--brand-amber) 14%) 0%,
+    color-mix(in oklch, var(--color-background-primary) 92%, var(--brand-blue) 8%) 100%
+  );
+  box-shadow: 0 16px 40px color-mix(in oklch, #000 28%, transparent);
+}
+
+.voltiq-landing__savings-title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-md);
+  letter-spacing: -0.03em;
+}
+
+.voltiq-landing__savings-copy {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  max-width: 62ch;
+}
+
+.voltiq-landing__savings-cta {
+  width: fit-content;
+}
+
+.voltiq-landing__how-voltiq {
+  margin-bottom: var(--space-3xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-landing__how-voltiq-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw + 0.5rem, 1.85rem);
+  font-weight: 800;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.voltiq-landing__how-voltiq-lede {
+  font-size: clamp(1.0625rem, 1.5vw + 0.75rem, 1.25rem);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: color-mix(in oklch, var(--color-text-primary) 55%, var(--color-text-info) 45%);
+  margin: 0 0 var(--space-xl);
+  max-width: 36ch;
+  letter-spacing: -0.02em;
+}
+
+.voltiq-landing__how-voltiq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 640px) {
+  .voltiq-landing__how-voltiq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-landing__how-voltiq-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.voltiq-landing__how-voltiq-card-icon {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--color-accent) 18%, var(--color-background-primary));
+  color: var(--color-accent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, #fff 12%, transparent),
+    0 6px 18px color-mix(in oklch, var(--brand-blue) 22%, transparent);
+}
+
+.voltiq-landing__how-voltiq-card-icon-svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+}
+
+.voltiq-landing__how-voltiq-card {
+  padding: var(--space-xl);
+  border-radius: var(--border-radius-lg, 14px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-surface-warm, var(--color-background-primary)) 52%, var(--color-background-primary)) 0%,
+    var(--color-background-primary) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--color-accent) 22%, var(--color-border-tertiary));
+  box-shadow:
+    0 1px 0 color-mix(in oklch, #fff 8%, transparent),
+    0 16px 44px color-mix(in oklch, #000 34%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--brand-blue) 10%, transparent);
+}
+
+html[data-theme="light"] .voltiq-landing__how-voltiq-card {
+  box-shadow: 0 8px 28px color-mix(in oklch, var(--brand-blue) 10%, transparent);
+}
+
+.voltiq-landing__how-voltiq-card .voltiq-landing__how-voltiq-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+  padding-top: 0.15rem;
+}
+
+.voltiq-landing__how-voltiq-card-copy {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-landing__how-voltiq-foot {
+  margin: var(--space-xl) 0 0;
+  font-size: var(--text-body);
+}
+
+.voltiq-landing__how-voltiq-foot a {
+  color: var(--color-text-info);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.voltiq-landing__how-voltiq-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.voltiq-landing__hero {
+  text-align: center;
+  padding: var(--space-3xl) 0 calc(var(--space-3xl) + var(--space-md));
+  max-width: min(46rem, 100%);
+  margin: 0 auto;
+  position: relative;
+  isolation: isolate;
+}
+
+.voltiq-landing__hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -40% 20% -45%;
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 28%, color-mix(in oklch, var(--brand-blue) 38%, transparent), transparent 58%),
+    radial-gradient(ellipse 45% 55% at 92% 18%, color-mix(in oklch, var(--brand-amber) 22%, transparent), transparent 55%);
+  pointer-events: none;
+}
+
+html[data-theme="light"] .voltiq-landing__hero::before {
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 28%, color-mix(in oklch, var(--brand-blue) 20%, transparent), transparent 58%),
+    radial-gradient(ellipse 45% 55% at 92% 18%, color-mix(in oklch, var(--brand-amber) 14%, transparent), transparent 55%);
+}
+
+@media (min-width: 768px) {
+  .voltiq-landing__hero {
+    text-align: left;
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: clamp(0px, 2vw, 1.25rem);
+  }
+}
+
+.voltiq-landing__eyebrow {
+  font-size: var(--text-body);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-secondary);
+  margin: 0 0 var(--space-md);
+  line-height: var(--leading-snug);
+  text-shadow: 0 0 28px color-mix(in oklch, var(--brand-amber) 35%, transparent);
+}
+
+.voltiq-landing__headline {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-md);
+  max-width: 24ch;
+  position: relative;
+  padding-bottom: var(--space-md);
+}
+
+.voltiq-landing__headline::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(100%, 12rem);
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-amber) 100%);
+  box-shadow: 0 0 20px color-mix(in oklch, var(--brand-blue) 40%, transparent);
+}
+
+@media (max-width: 767px) {
+  .voltiq-landing__headline {
+    max-width: none;
+  }
+
+  .voltiq-landing__headline::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.voltiq-landing__sub {
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  margin: var(--space-lg) 0 var(--space-md);
+  max-width: 38rem;
+}
+
+.voltiq-landing__hero-sample {
+  margin: 0 0 var(--space-2xl);
+  font-size: var(--text-body);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-landing__hero-sample-link {
+  color: var(--color-text-info);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid color-mix(in oklch, var(--color-accent) 55%, transparent);
+}
+
+.voltiq-landing__hero-sample-link:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent-secondary);
+}
+
+.voltiq-landing__hero-sample-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--space-xs);
+}
+
+.voltiq-landing__hero-sample-muted {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.voltiq-landing__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .voltiq-landing__hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+.voltiq-landing__cta-primary {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 1.05rem 1.85rem;
+  min-height: 56px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow:
+    0 2px 0 color-mix(in oklch, #fff 18%, transparent),
+    0 10px 32px color-mix(in oklch, var(--color-accent) 52%, transparent);
+  transition: background 0.18s ease-out, box-shadow 0.22s ease-out, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.voltiq-landing__cta-primary:hover {
+  background: var(--color-accent-hover);
+  box-shadow:
+    0 2px 0 color-mix(in oklch, #fff 14%, transparent),
+    0 14px 40px color-mix(in oklch, var(--color-accent) 58%, transparent),
+    0 0 48px color-mix(in oklch, var(--color-accent) 38%, transparent);
+  transform: translateY(-2px);
+}
+
+.voltiq-landing__cta-primary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.voltiq-landing__cta-secondary {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-text-info);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: var(--space-sm);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.voltiq-landing__cta-secondary:hover {
+  color: var(--color-accent-hover);
+}
+
+.voltiq-landing__cta-secondary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--space-xs);
+}
+
+.voltiq-landing__panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-3xl);
+}
+
+@media (max-width: 768px) {
+  .voltiq-landing__panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.voltiq-landing__panel {
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-card);
+  background: color-mix(in oklch, var(--color-background-primary) 88%, var(--color-accent) 12%);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 14%, var(--color-border-tertiary));
+}
+
+.voltiq-landing__panels .voltiq-landing__panel:first-child {
+  border-top: 3px solid var(--color-accent);
+}
+
+.voltiq-landing__panels .voltiq-landing__panel:last-child {
+  border-top: 3px solid color-mix(in oklch, var(--color-accent) 42%, var(--color-accent-secondary));
+}
+
+.voltiq-landing__panel--accent {
+  background: color-mix(in oklch, var(--color-background-primary) 74%, var(--brand-amber) 16%);
+  border-color: color-mix(in oklch, var(--brand-amber) 28%, var(--color-border-tertiary));
+  border-top: 3px solid color-mix(in oklch, var(--brand-amber) 85%, var(--color-accent));
+}
+
+.voltiq-landing__panel-title {
+  font-family: var(--font-display);
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-primary);
+  line-height: var(--leading-snug);
+}
+
+.voltiq-landing__panel-copy {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-landing__steps-wrap {
+  margin-bottom: var(--space-3xl);
+}
+
+.voltiq-landing__section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-xl);
+  letter-spacing: -0.02em;
+}
+
+.voltiq-landing__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 769px) {
+  .voltiq-landing__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+}
+
+.voltiq-landing__step {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-card);
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-landing__steps .voltiq-landing__step:nth-child(1) {
+  border-color: color-mix(in oklch, var(--color-accent) 22%, var(--color-border-tertiary));
+  background: color-mix(in oklch, var(--color-background-primary) 94%, var(--brand-blue) 6%);
+}
+
+.voltiq-landing__steps .voltiq-landing__step:nth-child(3) {
+  border-color: color-mix(in oklch, var(--color-accent-secondary) 25%, var(--color-border-tertiary));
+  background: color-mix(in oklch, var(--color-background-primary) 94%, var(--brand-amber) 6%);
+}
+
+.voltiq-landing__step-num {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-body);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklch, var(--color-accent) 55%, var(--color-background-secondary)),
+    color-mix(in oklch, var(--color-accent-secondary) 40%, var(--color-background-secondary))
+  );
+  color: var(--color-on-accent);
+  box-shadow: 0 1px 0 color-mix(in oklch, #fff 15%, transparent);
+}
+
+.voltiq-landing__step-title {
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-text-primary);
+}
+
+.voltiq-landing__step-copy {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-landing__honesty {
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklch, var(--color-background-info) 88%, var(--color-accent) 12%);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 22%, var(--color-border-tertiary));
+  margin-bottom: var(--space-2xl);
+}
+
+.voltiq-landing__honesty p {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-landing__honesty strong {
+  color: var(--color-text-info);
+}
+
+.voltiq-landing__bottom-cta {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+/* —— Reduced B: scroll-driven polish (Chromium/WebKit); hidden if unsupported or reduced-motion —— */
+.voltiq-landing__scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .voltiq-landing__scroll-progress {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 200;
+      transform-origin: 0 50%;
+      background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        color-mix(in oklch, var(--color-accent-secondary) 82%, var(--color-accent))
+      );
+      animation: voltiq-landing-read linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .voltiq-landing__hero {
+      position: relative;
+    }
+
+    .voltiq-landing__hero::after {
+      content: "";
+      display: block;
+      margin: var(--space-2xl) auto 0;
+      max-width: 14rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in oklch, var(--color-accent) 55%, transparent),
+        var(--color-accent-secondary),
+        color-mix(in oklch, var(--color-accent) 55%, transparent),
+        transparent
+      );
+      transform-origin: center;
+      animation: voltiq-landing-hero-accent linear both;
+      animation-timeline: view(block);
+      animation-range: entry 35% entry 100%;
+    }
+  }
+}
+
+@keyframes voltiq-landing-read {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes voltiq-landing-hero-accent {
+  from {
+    transform: scaleX(0.42);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltiq-landing__cta-primary {
+    transition: none;
+    transform: none;
+  }
+
+  .voltiq-landing__cta-primary:hover {
+    transform: none;
+    box-shadow:
+      0 2px 0 color-mix(in oklch, #fff 14%, transparent),
+      0 12px 36px color-mix(in oklch, var(--color-accent) 55%, transparent);
+  }
+
+  .voltiq-landing__preview-bar--active {
+    transform: none;
+  }
+
+  .voltiq-landing__preview-tab,
+  .voltiq-landing__preview-row,
+  .voltiq-landing__preview-bar {
+    transition: none;
+  }
+
+  .voltiq-landing__scroll-progress {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .voltiq-landing__hero::after {
+    content: none !important;
+    animation: none !important;
+  }
+}

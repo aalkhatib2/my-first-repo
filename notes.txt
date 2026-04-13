@@ -1,1 +1,123 @@
-My notes
+VOLTIQ — FOUNDER NOTES
+======================
+Running list of ideas, observations, and things to follow up on.
+Most recent at the top.
+ 
+---
+ 
+THINGS TO DO THIS WEEK
+-----------------------
+[ ] Add actual bill input field to Step 1 (biggest accuracy fix)
+[ ] Add AC age dropdown to Step 2
+[ ] Add gas vs electric water heater toggle to Step 2
+[ ] Add month selector to Step 1
+[ ] Sign up for Amazon Associates (affiliate-program.amazon.com)
+[ ] Sign up for EnergySage Partner Program (energysage.com/pro)
+[ ] Add "Fix it →" button under each tip card
+[ ] Add email capture after results screen
+[ ] Post in r/tampa with my own breakdown screenshot
+[ ] Film first TikTok — screen recording of the app with voiceover
+ 
+---
+ 
+THINGS TO BUILD NEXT (in order)
+---------------------------------
+1. Bill anchor calibration (Layer 1 accuracy)
+2. AC efficiency multiplier (Layer 2)
+3. Seasonal adjustment (Layer 3)
+4. Gas/electric water heater (Layer 4)
+5. Renter vs homeowner filter (Layer 5)
+6. Affiliate tip buttons
+7. Email capture
+8. Bill photo upload (OCR) — biggest feature of v1.5
+9. Shareable breakdown card
+10. Monthly tracker
+ 
+---
+ 
+PRESS TARGETS
+--------------
+Tampa Bay Times — tech/business desk
+WFLA News Channel 8
+Bay News 9
+Tampa Bay Business Journal
+Creative Loafing Tampa
+ 
+Email subject line that works:
+"20-year-old Tampa developer builds free tool as TECO rates hit record highs"
+ 
+---
+ 
+AFFILIATE PROGRAMS TO APPLY TO
+--------------------------------
+Amazon Associates — affiliate-program.amazon.com (same day approval usually)
+EnergySage Partner — energysage.com/pro ($50-200/solar lead)
+Sunrun Referral — sunrun.com/referral
+Tesla Solar Referral
+ 
+Products to link first:
+- Google Nest Thermostat ($130)
+- Kasa Smart Power Strip EP40 ($25)
+- Filtrete 1500 MPR Filter 6-pack ($45)
+- Kasa Smart Plug EP25 4-pack ($30)
+- NICETOWN Blackout Curtains ($28/panel)
+ 
+---
+ 
+TECO PRIME TIME PLUS
+---------------------
+URL: tampaelectric.com → search "Prime Time Plus"
+Pays up to $144/yr in bill credits just for enrolling.
+EVERY TECO user should see this as tip #1. Most have no idea it exists.
+Add this to the app before anything else on the revenue side.
+ 
+---
+ 
+ACCURACY NOTES
+---------------
+Current accuracy without bill input: ~55-70% (too low)
+With bill input: ~90%
+With all 5 layers: ~95%
+With bill photo OCR: ~96-97%
+ 
+The $284 vs $180 problem:
+- AI assumed electric water heater ($36 ghost cost)
+- AI assumed mid-summer AC load (we were in spring)
+- AI assumed average-age AC unit
+All three of these are fixable with the Layer 2-4 questions.
+ 
+---
+ 
+COMPETITIVE NOTES
+------------------
+Sense just stopped selling hardware — going full B2B with utilities.
+This opens the consumer market wide for us.
+Their #1 user complaint: takes 2-6 months to identify devices.
+We do it in 60 seconds.
+Their #2 complaint: can't detect mini-split AC units (extremely common in FL).
+We ask about it directly.
+ 
+DOE calculator ranks #1 for "electricity calculator" on Google.
+They have the SEO. We have the better product.
+Our job: be so much better that people share us instead of finding them.
+ 
+---
+ 
+UTILITY WHITE-LABEL PIPELINE (future)
+---------------------------------------
+Target order: TECO → FPL → Duke Energy Florida → JEA → OUC
+One contract = $50K-500K/yr
+Need 10,000+ users before the first meeting.
+Neighborhood comparison feature is what gets them to call us first.
+ 
+---
+ 
+RANDOM IDEAS (unfiltered)
+--------------------------
+- Monthly "bill forecast" email — predict next month's bill based on weather
+- "Beat your last bill" challenge — gamify the savings
+- Voltiq for landlords — multiple units, aggregate view
+- Spanish language version (large FL market)
+- Partner with local FL HVAC companies for tune-up referrals (high commission)
+- "What if" simulator — "what if I bought a hot tub? An EV? A second fridge?"
+- Roommate bill splitter — fair split based on estimated usage by room

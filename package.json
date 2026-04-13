@@ -1,0 +1,11 @@
+{
+  "name": "Voltiq",
+  "private": true,
+  "description": "Voltiq — electricity bill breakdown app. Root npm scripts forward to voltiq-app/; see README.md and founder/",
+  "scripts": {
+    "dev": "npm run dev --prefix voltiq-app",
+    "build": "npm run build --prefix voltiq-app",
+    "lint": "npm run lint --prefix voltiq-app",
+    "preview": "npm run preview --prefix voltiq-app"
+  }
+}

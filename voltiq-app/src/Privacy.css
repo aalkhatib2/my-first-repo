@@ -1,0 +1,88 @@
+.voltiq-privacy-page {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+  min-height: 100svh;
+}
+
+.voltiq-privacy-page__main {
+  max-width: 720px;
+  margin: 0 auto var(--space-3xl);
+  padding: var(--space-2xl) var(--space-xl) var(--space-3xl);
+  border-radius: var(--border-radius-xl);
+  background: var(--color-background-primary);
+  border: 1px solid color-mix(in oklch, var(--color-accent) 28%, var(--color-border-secondary));
+  box-shadow:
+    0 1px 0 color-mix(in oklch, #fff 10%, transparent),
+    0 28px 56px color-mix(in oklch, #000 62%, transparent);
+}
+
+html[data-theme="light"] .voltiq-privacy-page__main {
+  box-shadow:
+    0 1px 0 color-mix(in oklch, #fff 95%, transparent),
+    0 20px 48px color-mix(in oklch, var(--brand-blue) 12%, transparent);
+}
+
+.voltiq-privacy-page__title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text-info);
+  margin: 0 0 var(--space-md);
+  line-height: var(--leading-tight);
+}
+
+.voltiq-privacy-page__lede {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-2xl);
+}
+
+.voltiq-privacy-page__section {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+
+.voltiq-privacy-page__section:last-of-type {
+  border-bottom: none;
+}
+
+.voltiq-privacy-page__section h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-sm);
+}
+
+.voltiq-privacy-page__section p {
+  margin: 0;
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.voltiq-privacy-page__a {
+  color: var(--color-text-info);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.voltiq-privacy-page__a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.voltiq-privacy-page__back {
+  margin-top: var(--space-2xl);
+  font-size: var(--text-secondary);
+}
+
+.voltiq-privacy-page code {
+  font-size: 0.92em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklch, var(--color-background-secondary) 85%, var(--color-accent) 15%);
+}

@@ -1,50 +1,153 @@
+/* Voltiq — tokens + explicit themes (dark default, light via toggle) */
+
 :root {
-  --font-sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Source Sans 3", system-ui, sans-serif;
+  --font-sans: var(--font-body);
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-text-danger: #b91c1c;
-  --color-text-success: #15803d;
-  --color-text-info: #0c447c;
+  --brand-hue: 252;
+  /* Brand-locked accents (hex per stakeholder) */
+  --brand-blue: #378add;
+  --brand-amber: #ef9f27;
 
-  --color-background-primary: #ffffff;
-  --color-background-secondary: #f1f5f9;
-  --color-background-info: #e6f1fb;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
 
-  --color-border-secondary: #cbd5e1;
-  --color-border-tertiary: #e2e8f0;
+  /* Fixed AppTopBar — content padding so nothing sits under the bar */
+  --voltiq-top-bar-height: 56px;
 
   --border-radius-md: 8px;
+  /* Compact tiles, brand marks, in-flow cards */
+  --border-radius-card: 12px;
+  --border-radius-lg: 14px;
+  /* Document-style surfaces (legal, dense content) */
+  --border-radius-xl: 16px;
+  --border-radius-shell: 20px;
 
-  color-scheme: light;
-  font-family: var(--font-sans);
-  line-height: 1.45;
-  color: var(--color-text-primary);
-  background: var(--color-background-secondary);
+  /*
+   * Type scale — fixed rem for app UI (Impeccable / typeset).
+   * Major ratio ~1.25 between display → heading → body.
+   */
+  --text-caption: 0.8125rem; /* 13px — percentages under thin bars only */
+  --text-secondary: 0.875rem; /* 14px — meta, uppercase section labels, UI chrome */
+  --text-body: 1rem; /* 16px — body, ledes, form labels, tips */
+  --text-body-lg: 1.125rem; /* 18px — emphasized in-card titles */
+  --text-heading: 1.25rem; /* 20px — step titles */
+  --text-heading-lg: 1.5rem; /* 24px — emphasized wizard step titles */
+  --text-metric: 1.375rem; /* 22px — hero numbers in summary cards */
+  --text-display-sm: 1.5rem; /* 24px — wordmark */
+  --text-display-md: 1.75rem; /* 28px — chart total */
+  --text-display-xl: 2rem; /* 32px — rare hero emphasis */
+  /* Marketing hero — landing only; sized for an obvious “hero” jump vs body */
+  --text-hero: clamp(2.35rem, 8vw + 0.4rem, 3.95rem);
+
+  --leading-display: 1.15;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.55;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-text-primary: #f1f5f9;
-    --color-text-secondary: #94a3b8;
-    --color-text-danger: #f87171;
-    --color-text-success: #4ade80;
-    --color-text-info: #bae6fd;
+/* Light */
+html[data-theme="light"] {
+  color-scheme: light;
 
-    --color-background-primary: #0f172a;
-    --color-background-secondary: #1e293b;
-    --color-background-info: #0c4a6e;
+  --voltiq-ambient-glow: color-mix(in oklch, var(--brand-blue) 14%, transparent);
+  --voltiq-ambient-warm: color-mix(in oklch, var(--brand-amber) 8%, transparent);
+  --voltiq-ambient-depth: color-mix(in oklch, var(--brand-blue) 6%, transparent);
 
-    --color-border-secondary: #334155;
-    --color-border-tertiary: #334155;
+  /* Strategic warmth on surfaces (not purple — brand-locked blue + amber family) */
+  --color-surface-warm: color-mix(in oklch, var(--color-background-primary) 92%, var(--brand-amber) 8%);
+  --color-surface-cool: color-mix(in oklch, var(--color-background-primary) 90%, var(--brand-blue) 10%);
 
-    color-scheme: dark;
-    background: var(--color-background-secondary);
-  }
+  --color-on-accent: #f8fafc;
+
+  --color-accent: var(--brand-blue);
+  --color-accent-hover: color-mix(in srgb, var(--brand-blue) 88%, #000);
+  --color-accent-soft: color-mix(in srgb, var(--brand-blue) 45%, #fff);
+  --color-accent-subtle: color-mix(in srgb, var(--brand-blue) 12%, #fff);
+  --color-accent-secondary: var(--brand-amber);
+  --color-accent-secondary-hover: color-mix(in srgb, var(--brand-amber) 85%, #000);
+
+  --color-text-primary: oklch(0.27 0.028 var(--brand-hue));
+  /* Tinted “gray” — reads warmer than flat neutral (colorize / OKLCH) */
+  --color-text-secondary: oklch(0.49 0.032 var(--brand-hue));
+  --color-text-danger: oklch(0.48 0.19 25);
+  --color-text-success: oklch(0.42 0.12 150);
+  --color-text-info: oklch(0.4 0.12 var(--brand-hue));
+  --color-text-warning: color-mix(in srgb, var(--brand-amber) 55%, #1e293b);
+
+  --color-background-primary: oklch(0.995 0.004 var(--brand-hue));
+  --color-background-secondary: oklch(0.965 0.012 var(--brand-hue));
+  --color-background-info: oklch(0.93 0.055 var(--brand-hue));
+
+  --color-border-secondary: oklch(0.8 0.032 var(--brand-hue));
+  --color-border-tertiary: oklch(0.88 0.024 var(--brand-hue));
+
+  line-height: 1.45;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-secondary);
+  background-image:
+    radial-gradient(ellipse 110% 78% at 50% -14%, var(--voltiq-ambient-glow), transparent 48%),
+    radial-gradient(ellipse 62% 48% at 100% 0%, var(--voltiq-ambient-warm), transparent 42%),
+    radial-gradient(ellipse 72% 58% at 0% 100%, var(--voltiq-ambient-depth), transparent 40%);
+}
+
+/* Dark (default product experience — fintech / Linear-adjacent) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --voltiq-ambient-glow: color-mix(in oklch, var(--brand-blue) 32%, transparent);
+  --voltiq-ambient-warm: color-mix(in oklch, var(--brand-amber) 14%, transparent);
+  --voltiq-ambient-depth: color-mix(in oklch, oklch(0.45 0.08 250) 18%, transparent);
+
+  --color-surface-warm: color-mix(in oklch, var(--color-background-secondary) 88%, var(--brand-amber) 12%);
+  --color-surface-cool: color-mix(in oklch, var(--color-background-secondary) 86%, var(--brand-blue) 14%);
+
+  --color-on-accent: #f8fafc;
+
+  --color-accent: var(--brand-blue);
+  --color-accent-hover: color-mix(in srgb, var(--brand-blue) 82%, #fff);
+  --color-accent-soft: color-mix(in srgb, var(--brand-blue) 55%, #1e293b);
+  --color-accent-subtle: color-mix(in srgb, var(--brand-blue) 22%, #0f172a);
+  --color-accent-secondary: var(--brand-amber);
+  --color-accent-secondary-hover: color-mix(in srgb, var(--brand-amber) 88%, #fff);
+
+  --color-text-primary: oklch(0.96 0.012 var(--brand-hue));
+  --color-text-secondary: oklch(0.74 0.038 var(--brand-hue));
+  --color-text-danger: oklch(0.78 0.14 25);
+  --color-text-success: oklch(0.78 0.12 150);
+  --color-text-info: oklch(0.82 0.08 var(--brand-hue));
+  --color-text-warning: color-mix(in srgb, var(--brand-amber) 75%, #fff);
+
+  --color-background-primary: oklch(0.2 0.038 var(--brand-hue));
+  /* Slightly deeper than cards so the wizard shell reads as a clear “stage” */
+  --color-background-secondary: oklch(0.215 0.04 var(--brand-hue));
+  --color-background-info: oklch(0.31 0.065 var(--brand-hue));
+
+  --color-border-secondary: oklch(0.4 0.048 var(--brand-hue));
+  --color-border-tertiary: oklch(0.36 0.042 var(--brand-hue));
+
+  line-height: 1.52;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-secondary);
+  background-image:
+    radial-gradient(ellipse 100% 72% at 50% -8%, var(--voltiq-ambient-glow), transparent 50%),
+    radial-gradient(ellipse 58% 46% at 100% 6%, var(--voltiq-ambient-warm), transparent 44%),
+    radial-gradient(ellipse 85% 62% at 0% 102%, var(--voltiq-ambient-depth), transparent 38%);
 }
 
 body {
@@ -55,6 +158,16 @@ body {
   max-width: 100%;
   min-height: 100svh;
   box-sizing: border-box;
-  padding: 0 1rem 2rem;
+  padding: calc(var(--voltiq-top-bar-height) + var(--space-lg)) var(--space-lg) 0;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main column grows so SiteFooter sits at bottom on short pages */
+.voltiq-app-main-column {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
